@@ -7,17 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 공부 노트를 펼쳐 둔 작업실 — 차분하고 정확하게
-   IDEA: 옵시디언 볼트처럼 강의 · 용어 · 도구 노트가 서로 이어진 지도, 그 노트에서 뽑은 지시문 모음과 용어 사전
-   PICTURE: 지도(전체 별자리 ↔ 고른 노트의 주변 그래프)와, 썸네일 · 목차 · 지시문이 붙은 강의 노트
-   COLOUR and TYPE: 밤하늘 먹색 바탕, 공개된 강의는 산호색, 용어는 청록, 도구는 노랑 / IBM Plex Sans KR
-   LAYOUT: 얇은 머리줄(보기 넷 · 검색) + 지도 또는 목록 + 오른쪽 노트 패널(휴대폰에서는 아래 시트) */
-:root{color-scheme:light dark;
- --bg:light-dark(#f4f2ee,#101216);--panel:light-dark(#ffffff,#171a20);--ink:light-dark(#1c1d21,#e9e7e2);--quiet:light-dark(#62646a,#9a9ca3);
- --line:light-dark(#d9d6cf,#2a2e36);--edge:light-dark(rgba(40,40,50,.16),rgba(220,225,235,.13));--soft:color-mix(in srgb,var(--ink) 7%,transparent);
- --done:light-dark(#e2502f,#ff6b4a);--plan:light-dark(#8b8e96,#7b7f88);--part:light-dark(#1c1d21,#f4f2ee);--concept:light-dark(#1f9a8e,#2fb3a6);--tool:light-dark(#c2940f,#e8b72f);
+/* VOICE: 관측소 창밖으로 은하를 내려다보는 항해 일지 — 차분하고 정확하게
+   IDEA: 언리얼 은하. 부 = 별, 강의 = 그 별을 도는 행성, 용어 = 달, 도구 = 은하 중심의 정거장. 공개한 곳까지 항로에 불이 들어와요
+   PICTURE: 나선 은하(전체) ↔ 별 하나의 행성계 ↔ 고른 행성, 그리고 썸네일 · 목차 · 지시문이 붙은 강의 노트
+   COLOUR and TYPE: 깊은 우주 남색 바탕 하나로만(밝은 테마 없음), 공개된 강의는 산호색, 용어는 청록, 도구는 노랑 / IBM Plex Sans KR
+   LAYOUT: 얇은 머리줄(보기 넷 · 검색) + 왼쪽 노트 패널(휴대폰에서는 아래 시트) + 은하 또는 목록 */
+:root{color-scheme:dark;
+ --bg:#04060c;--panel:#0a0e19;--ink:#e6eaf4;--quiet:#8e97ad;
+ --line:#1b2335;--edge:rgba(170,190,235,.14);--soft:color-mix(in srgb,var(--ink) 7%,transparent);
+ --done:#ff7a4d;--plan:#69728a;--part:#f2f4fa;--concept:#3ed0bd;--tool:#f2c14e;
  --font:"IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,"D2Coding",monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow:hidden;display:flex;flex-direction:column;word-break:keep-all;overflow-wrap:anywhere}
@@ -45,20 +44,21 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--quiet)}
 .tag i{width:7px;height:7px;border-radius:50%;flex:none}
 .tag.on{border-color:var(--done);color:var(--done)}
 .tag.new{border-style:dashed;border-color:var(--plan)}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0;position:relative}
-main.closed{grid-template-columns:minmax(0,1fr) 0}
+main{flex:1;display:grid;grid-template-columns:400px minmax(0,1fr);min-height:0;position:relative}
+main.closed{grid-template-columns:0 minmax(0,1fr)}
 /* 지도 */
-#g{position:relative;min-height:0;overflow:hidden}
+#g{position:relative;min-height:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#0b1226 0%,var(--bg) 70%)}
 #g svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 #g svg:active{cursor:grabbing}
 #g3{position:absolute;inset:0}
 #cv3{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #cv3:active{cursor:grabbing}
 #lb3{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.l3{position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;line-height:1.25;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg),0 0 1px var(--bg);will-change:transform}
-.l3.p{font-size:13.5px;font-weight:700}
+.l3{position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;line-height:1.25;color:var(--ink);text-shadow:0 0 4px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg),0 1px 1px var(--bg);will-change:transform}
+.l3.p{font-size:13.5px;font-weight:700;letter-spacing:.02em}
 .l3.cur{font-size:14px;font-weight:700;z-index:2}
 .l3.dim{opacity:.32}
+.l3.un{color:color-mix(in srgb,var(--ink) 56%,var(--bg))}
 .zoom button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .lbl{font-size:calc(11.5px*var(--ls,1));fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:calc(3px*var(--ls,1));stroke-linejoin:round}
 .lbl.part{font-size:calc(13px*var(--ls,1));font-weight:700}
@@ -80,6 +80,9 @@ main.closed{grid-template-columns:minmax(0,1fr) 0}
 .lg.on{background:var(--done);box-shadow:0 0 8px 2px color-mix(in srgb,var(--done) 60%,transparent)}
 .lg.soon{background:color-mix(in srgb,var(--done) 35%,transparent);box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--done)}
 .lg.plan{background:color-mix(in srgb,var(--plan) 40%,transparent);border:1px solid color-mix(in srgb,var(--plan) 60%,transparent)}
+.lg.sun{background:radial-gradient(circle,#fff 0 30%,#ffd28a 60%);box-shadow:0 0 9px 3px rgba(255,200,120,.55)}
+.lg.moon{width:8px;height:8px;background:var(--concept)}
+.lg.stn{width:9px;height:9px;border-radius:2px;background:var(--tool);transform:rotate(45deg)}
 #tip{position:absolute;z-index:6;max-width:290px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:none}
 #tip b{display:block;font-size:14.5px;margin:1px 0 2px}
 #tip small{color:var(--quiet)}
@@ -134,11 +137,13 @@ main.closed{grid-template-columns:minmax(0,1fr) 0}
 .aka{font-weight:400;font-size:13.5px;color:var(--quiet);margin:0}
 .term p{margin:2px 0 0;font-size:15px}
 .from{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.spl{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 12px;border-radius:10px;background:var(--done);color:#fff;font-weight:500;font-size:14.5px;text-decoration:none;margin:4px 0 2px}.spl:hover{filter:brightness(1.1)}
+.mini.sp{color:var(--done);border-color:var(--done);text-decoration:none}
 .mini{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;background:transparent;color:var(--quiet);cursor:pointer;white-space:nowrap}
 .jump .mini{min-width:32px;min-height:30px;font-size:13.5px}
 .mini:hover,.cp:hover{color:var(--ink);border-color:var(--ink)}
 /* 노트 패널 */
-aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:18px 22px 40px}
+aside{order:-1;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:18px 22px 40px}
 main.closed aside{display:none}
 .bar{display:flex;justify-content:flex-end;height:0}
 .grab{display:none}
@@ -200,7 +205,7 @@ details.more summary{cursor:pointer;font-size:14px;color:var(--quiet);padding:6p
  .stat,.hint,.deskonly{display:none}
  .leg{bottom:10px;gap:10px;font-size:12.5px;padding:5px 10px}
  main,main.closed{grid-template-columns:minmax(0,1fr)}
- aside{position:fixed;left:0;right:0;bottom:0;max-height:64vh;max-height:64dvh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);z-index:5;padding:0 18px 28px}
+ aside{position:fixed;left:0;right:0;bottom:0;max-height:64vh;max-height:64dvh;border-right:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);z-index:5;padding:0 18px 28px}
  aside.peek{max-height:34vh;max-height:34dvh}
  aside.big{max-height:calc(100vh - 8px);max-height:calc(100dvh - 8px)}
  .bar{position:sticky;top:0;height:auto;z-index:2;background:var(--panel);display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:0 -10px 2px;padding-top:2px}
@@ -221,7 +226,7 @@ details.more summary{cursor:pointer;font-size:14px;color:var(--quiet);padding:6p
 </head>
 <body>
 <header>
- <h1>언리얼 5.9 본강 지도<small>강의 · 용어 · 도구가 이어진 노트</small></h1>
+ <h1>언리얼 은하<small>언리얼 5.9 본강 지도 · 강의 하나가 행성 하나</small></h1>
  <div class="seg" role="group" aria-label="보기 방식"><button data-v="graph" type="button">지도</button><button data-v="list" type="button">목록</button><button data-v="prompts" type="button">지시문</button><button data-v="terms" type="button">용어</button></div>
  <div class="search"><input id="q" type="search" placeholder="강의 · 용어 검색" aria-label="검색" autocomplete="off"><div id="res" hidden></div></div>
  <div class="stat" id="stat"></div>
@@ -229,13 +234,13 @@ details.more summary{cursor:pointer;font-size:14px;color:var(--quiet);padding:6p
 <main id="main">
  <div id="g"><svg id="svg" aria-label="강의 연결 지도"></svg>
   <div class="ov chips" id="chips"></div>
-  <div id="g3" hidden><canvas id="cv3" aria-label="강의 연결 3D 지도"></canvas><div id="lb3"></div></div>
+  <div id="g3" hidden><canvas id="cv3" aria-label="언리얼 은하: 강의가 행성으로 놓인 3D 지도"></canvas><div id="lb3"></div></div>
   <div class="ov ctl">
-   <div class="seg sm" id="dims" role="group" aria-label="지도 모양"><button data-d="3d" type="button">3D</button><button data-d="2d" type="button">평면</button></div>
+   <div class="seg sm" id="dims" role="group" aria-label="지도 모양"><button data-d="3d" type="button">은하</button><button data-d="2d" type="button">평면</button></div>
    <div class="seg sm" role="group" aria-label="지도 범위"><button data-l="0" type="button">전체</button><button data-l="1" type="button">주변</button><button data-l="2" type="button">주변+</button></div>
-   <div class="zoom"><button id="zin" type="button" aria-label="확대">+</button><button id="zout" type="button" aria-label="축소">−</button><button id="zfit" type="button" aria-label="화면에 맞추기">⤢</button><button id="rot" type="button" aria-label="천천히 돌리기 켜고 끄기" title="천천히 돌리기 · 마우스를 지도에 올리면 잠깐 멈춰요" aria-pressed="false">⟳</button></div>
+   <div class="zoom"><button id="zin" type="button" aria-label="확대">+</button><button id="zout" type="button" aria-label="축소">−</button><button id="zfit" type="button" aria-label="화면에 맞추기">⤢</button><button id="rot" type="button" aria-label="천천히 돌리기 켜고 끄기" title="은하를 천천히 돌리기 · 마우스를 지도에 올리면 잠깐 멈춰요" aria-pressed="false">⟳</button></div>
   </div>
-  <div class="leg" aria-label="강의 점 읽는 법"><span><i class="lg on"></i>영상 공개</span><span><i class="lg soon"></i>곧 공개</span><span><i class="lg plan"></i>준비 중</span></div>
+  <div class="leg" aria-label="은하 읽는 법"><span><i class="lg sun"></i>별 = 부</span><span><i class="lg on"></i>공개된 강의</span><span><i class="lg soon"></i>곧 공개</span><span><i class="lg plan"></i>준비 중</span><span><i class="lg moon"></i>달 = 용어</span><span><i class="lg stn"></i>정거장 = 도구</span></div>
   <div class="hint" id="hint"></div>
   <div id="tip" hidden></div>
  </div>
@@ -422,7 +427,7 @@ function drawTerms(){
  const v=q.value.trim().toLowerCase(),co=new Intl.Collator('ko'),hit=n=>!v||hay(n).includes(v);
  const C=nodes.filter(n=>n.type==='concept'&&hit(n)).sort((a,b)=>co.compare(sk(a.title),sk(b.title))),T=nodes.filter(n=>n.type==='tool'&&hit(n));
  const from=n=>{const ls=[...nb.get(n.id)].filter(id=>byId.get(id).type==='lesson').sort(byOrder);return ls.length?`<span class="from">${ls.slice(0,5).map(id=>`<button class="mini" type="button" data-go="${id}">${esc(byId.get(id).num)}</button>`).join('')}${ls.length>5?`<span class="aka">외 ${ls.length-5}</span>`:''}</span>`:''};
- const row=n=>`<div class="term"><div class="tn"><button class="lk" type="button" data-go="${n.id}">${esc(n.title)}</button>${n.aka?`<span class="aka">${esc(n.aka)}</span>`:''}</div><p>${tt(n.summary)}</p>${from(n)}</div>`;
+ const row=n=>`<div class="term"><div class="tn"><button class="lk" type="button" data-go="${n.id}">${esc(n.title)}</button>${n.aka?`<span class="aka">${esc(n.aka)}</span>`:''}${(n.specials||(n.special?[n.special]:[])).map(p=>`<a class="mini sp" href="${esc(p.url)}" target="_blank" rel="noopener">▶ 용어 특강 · ${esc(p.term)}</a>`).join('')}</div><p>${tt(n.summary)}</p>${from(n)}</div>`;
  let body='',cur='';const keys=[];
  C.forEach(n=>{const i=ini(n.title);if(i!==cur){cur=i;keys.push(i);body+=`<div class="grp"><h3 class="ix" data-ix="${i}">${i}</h3>${row(n)}</div>`}else body+=row(n)});
  page.innerHTML=`<div class="lead"><h2>용어 사전</h2><p>강의마다 용어 영상에서 정리한 말을 모았어요. 지금 용어 <b>${nodes.filter(n=>n.type==='concept').length}</b>개, 도구 <b>${nodes.filter(n=>n.type==='tool').length}</b>개예요. 용어 밑의 번호는 그 말이 나온 강의예요.</p>
@@ -440,7 +445,7 @@ function show(n){
  if(n.type==='lesson')h+=lessonNote(n,out,back);
  else if(n.type==='part')h+=partNote(n);
  else{const les=id=>byId.get(id).type==='lesson',first=back.filter(les).sort(byOrder),again=out.filter(les).sort(byOrder);
-  h+=(n.aka?`<p class="aka">${esc(n.aka)}</p>`:'')+`<h3>${n.type==='tool'?'설명':'뜻'}</h3><p>${tt(n.summary)}</p>`;
+  h+=(n.aka?`<p class="aka">${esc(n.aka)}</p>`:'')+`<h3>${n.type==='tool'?'설명':'뜻'}</h3><p>${tt(n.summary)}</p>`+(n.specials||(n.special?[n.special]:[])).map(p=>`<p><a class="spl" href="${esc(p.url)}" target="_blank" rel="noopener">▶ 초보자 용어 특강 ${String(p.num).padStart(2,'0')} · ${esc(p.term||n.title)} 보기</a></p>`).join('');
   if(n.type==='tool'){const all=[...first,...again].sort(byOrder);if(all.length)h+=`<h3>이 도구를 쓰는 강의 ${all.length}개</h3><ul class="links">${all.map(item).join('')}</ul>`}
   else{if(first.length)h+=`<h3>이 용어가 나온 강의</h3><ul class="links">${first.map(item).join('')}</ul>`;
    if(again.length)h+=`<h3>다시 다룰 강의(계획)</h3><ul class="links">${again.map(item).join('')}</ul>`}}
@@ -621,47 +626,52 @@ function animate(){
   tick();if(u<1)raf=requestAnimationFrame(step);else anim=false};
  D?raf=requestAnimationFrame(step):step(t0)}
 
-/* ── 3D 지도: 입문이 맨 아래, 16부가 맨 위로 올라가는 나선 탑. 강의 순서가 실처럼 이어져요 ── */
-const D3={ok:null,on:false,over:false,idle:0,raf:0,dirty:true,th:.8,ph:1.13,dist:1600,vth:0,vph:0,ptr:new Map(),spin:!matchMedia('(prefers-reduced-motion: reduce)').matches,L:null,C:[],pl:[],lbl:new Map(),hov:null};
+/* ── 언리얼 은하: 부 = 별, 강의 = 그 별을 도는 행성, 용어 = 행성의 달, 도구 = 은하 중심을 도는 정거장.
+      항로는 은하 중심에서 나선 팔을 따라 바깥으로 이어지고, 공개한 곳까지 빛나요 ── */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const D3={ok:null,on:false,over:false,idle:0,raf:0,dirty:true,th:.7,ph:.9,dist:3200,vth:0,vph:0,ptr:new Map(),spin:!RM.matches,L:null,C:[],pl:[],lbl:new Map(),hov:null,time:0,last:0,follow:null};
 let dim=store.get('ue59-dim','3d');
 const is3d=()=>dim==='3d'&&D3.ok===true;
 const g3=$('g3'),cv3=$('cv3'),lb3=$('lb3'),svgEl=$('svg');
-const clampPh=p=>Math.max(.12,Math.min(Math.PI-.12,p)),clampD=d=>Math.max(60,Math.min(9000,d));
+const clampPh=p=>Math.max(.12,Math.min(Math.PI-.12,p)),clampD=d=>Math.max(36,Math.min(12000,d));
 function loadThree(){return loadThree.p||(loadThree.p=new Promise(res=>{if(window.THREE)return res(true);
  const add=(src,next)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>res(!!window.THREE);s.onerror=next;document.head.appendChild(s)};
  add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',()=>add('three.min.js',()=>res(false)))}))}   // cdnjs가 막히면 같이 올린 사본을 써요
 function glOK(){try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}}
 function pal3(){const s=document.createElement('span'),o={pt:{}};s.style.display='none';document.body.appendChild(s);
  for(const k of ['done','plan','part','concept','tool','ink','bg']){s.style.color=`var(--${k})`;o[k]=new THREE.Color(getComputedStyle(s).color)}
- for(const id in pcol){s.style.color=pcol[id];o.pt[id]=new THREE.Color(getComputedStyle(s).color)}s.remove();o.dark=o.bg.getHSL({}).l<.5;return o}
+ for(const id in pcol){s.style.color=pcol[id];o.pt[id]=new THREE.Color(getComputedStyle(s).color)}s.remove();o.dark=true;return o}
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return((h>>>0)%10000)/10000}
 const col3=n=>{const P=D3.P;if(n.type==='concept')return P.concept;if(n.type==='tool')return P.tool;
  const c=P.pt[n.type==='part'?n.id:n.part]||P.plan,o=n._c3||(n._c3=new THREE.Color());o.copy(c);
- if(n.type==='part')return o;
- if(n.status==='done')return o.offsetHSL(0,.1,P.dark?.1:-.03);   // 공개된 강의: 같은 색을 더 밝고 짙게
- return o.lerp(P.plan,hot(n)?.15:.35)};               // 공개 전인 강의: 같은 색을 조금 흐리게(비치는 공으로 그려요)
-function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return((h>>>0)%10000)/10000}
+ return n.type==='part'?o:o.offsetHSL((hash(n.id+'h')-.5)*.13,0,(hash(n.id+'l')-.5)*.1)};   // 같은 별의 행성은 닮은 색, 조금씩 다르게
+/* 자리 잡기: 별은 나선 팔 위에 강의 순서대로, 행성은 별 둘레 궤도 고리에(안쪽 고리부터 강의 순서), 달은 처음 나온 강의의 행성 둘레에 */
 function layout3(){
- const V=THREE.Vector3,m=mobile(),parts=nodes.filter(n=>n.type==='part'),K=parts.length,R0=m?230:360,DY=m?50:36,STEP=Math.PI*2/7;
- parts.forEach((p,i)=>{const a=i*STEP;p.a3=a;p.p=new V(Math.cos(a)*R0,(i-(K-1)/2)*DY,Math.sin(a)*R0)});
- // 강의는 부 둘레의 바깥쪽 호 위에, 앞 부 쪽에서 시작해 다음 부 쪽으로 조금씩 올라가며 놓여요
- parts.forEach(p=>{const kids=lessons.filter(n=>n.part===p.id),c=kids.length,span=Math.PI*1.3,rr=Math.max(m?34:40,c*(m?11:13)/span);
-  kids.forEach((n,j)=>{const t=c>1?j/(c-1):.5,ps=p.a3-span/2+t*span;n.p=new V(p.p.x+Math.cos(ps)*rr,p.p.y+(t-.5)*DY*.8,p.p.z+Math.sin(ps)*rr)})});
- nodes.forEach(n=>{n.r3=radius(n)*(m?1.15:1.3)});
- const near=n=>[...nb.get(n.id)].map(id=>byId.get(id)).filter(x=>x.p&&x.type==='lesson');
- // 도구는 가운데 기둥에, 쓰는 강의들의 평균 높이에
- const T=nodes.filter(n=>n.type==='tool').map(n=>{const L=near(n);return{n,y:L.length?L.reduce((s,x)=>s+x.p.y,0)/L.length:0}}).sort((a,b)=>a.y-b.y),gap=m?52:44;
- T.forEach((t,i)=>{if(i&&t.y<T[i-1].y+gap)t.y=T[i-1].y+gap});const sh=T.length?(T[0].y+T[T.length-1].y)/2-T.reduce((s,t)=>s+t.y,0)/T.length:0;
- T.forEach((t,i)=>{const a=i*2.4;t.n.p=new V(Math.cos(a)*40,t.y-sh,Math.sin(a)*40)});
- // 용어는 나온 강의들의 가운데쯤, 탑 안쪽에 떠 있어요
- const C=nodes.filter(n=>n.type==='concept');
- C.forEach(n=>{const L=near(n),a=new V();L.forEach(x=>a.add(x.p));if(L.length)a.divideScalar(L.length);a.x*=.55;a.z*=.55;
-  a.x+=(hash(n.id)-.5)*50;a.y+=(hash(n.id+'y')-.5)*40;a.z+=(hash(n.id+'z')-.5)*50;n.anc=a.clone();n.p=a});
- const solid=[...C,...T.map(t=>t.n)],d=new V();
- for(let it=0;it<120;it++){for(let i=0;i<C.length;i++){const a=C[i];for(const b of solid){if(a===b)continue;d.subVectors(a.p,b.p);const l=d.length()||.01;if(l<34)a.p.addScaledVector(d,(34-l)/l*.25)}
-  a.p.lerp(a.anc,.03)}}
- nodes.forEach(n=>{n.p0=n.p.clone();n.pt=n.p.clone()});
+ const V=THREE.Vector3,parts=nodes.filter(n=>n.type==='part'),G=D3.G={r0:430,k:76,parts,RING:[62,108,154,200,246]},cap=r=>Math.floor(2*Math.PI*r/60),W0=2*Math.PI/280;
+ const basis=(o,key,max)=>{const a=hash(key+'a')*6.283,t=hash(key+'t')*max,nr=new V(Math.sin(a)*Math.sin(t),Math.cos(t),Math.cos(a)*Math.sin(t)),ref=Math.abs(nr.z)>.9?new V(1,0,0):new V(0,0,1);
+  o.u=new V().crossVectors(ref,nr).normalize();o.w=new V().crossVectors(nr,o.u).normalize()};
+ parts.forEach(p=>{const kids=lessons.filter(n=>n.part===p.id),c=kids.length;let m=1,tot=cap(G.RING[0]);while(tot<c&&m<G.RING.length)tot+=cap(G.RING[m++]);
+  const rs=G.RING.slice(0,m),sr=rs.reduce((a,b)=>a+b,0),cnt=rs.map(r=>Math.min(cap(r),Math.floor(c*r/sr)));let rem=c-cnt.reduce((a,b)=>a+b,0);
+  for(let i=m-1,g=0;rem>0&&g<999;i=(i+m-1)%m,g++)if(cnt[i]<cap(rs[i])){cnt[i]++;rem--}
+  p.rs=rs.filter((r,i)=>cnt[i]>0);p.R=rs[m-1]+32;p.pub=kids.some(n=>n.status==='done');basis(p,p.id,.3);let j=0;
+  cnt.forEach((k,ri)=>{const r=rs[ri],a0=hash(p.id+'ring'+ri)*6.283;for(let i=0;i<k;i++)kids[j++].orb={c:p,r,a:a0+i/k*6.283,v:W0*Math.pow(rs[0]/r,1.5)}})});   // 바깥 궤도일수록 느리게(케플러 제3법칙)
+ const sp=t=>{const r=G.r0+G.k*t;return new V(Math.cos(t)*r,0,Math.sin(t)*r)};let th=0;
+ parts.forEach((p,i)=>{if(i){const pv=parts[i-1],need=pv.R+p.R+50;while(sp(th).distanceTo(pv.fl)<need)th+=.008}p.th=th;p.fl=sp(th);p.p0=p.fl.clone();p.p0.y=(hash(p.id+'y')-.5)*80});
+ G.thEnd=th;
+ nodes.forEach(n=>{n.r3=n.type==='part'?22:n.type==='tool'?8:n.type==='lesson'?(n.core?12.5:n.status==='done'?10:hot(n)?9:7.5)*(.85+.3*hash(n.id+'r')):Math.min(4.2,2+.6*Math.sqrt(nb.get(n.id).size))});
+ const O=D3.O={p0:new V()};
+ lessons.forEach(n=>{n.sun=n.orb.c;n.p0=new V()});
+ D3.sat=nodes.filter(n=>n.type==='concept'||n.type==='tool');let ti=0;
+ D3.sat.forEach(n=>{n.p0=new V();
+  if(n.type==='tool'){n.sun=O;n.orb={c:O,r:120+ti*10,a:ti*1.94,v:.012};ti++;return basis(n.orb,n.id,.45)}
+  const h=byId.get([...nb.get(n.id)].filter(id=>byId.get(id).type==='lesson').sort(byOrder)[0]),sg=hash(n.id+'s')<.5?-1:1;n.home=h||null;n.sun=h?h.orb.c:O;
+  n.orb=h?{c:h,r:h.r3+7+11*hash(n.id+'o'),a:hash(n.id)*6.283,v:sg*(.07+.1*hash(n.id+'w'))}:{c:O,r:260+60*hash(n.id+'o'),a:hash(n.id)*6.283,v:.01};basis(n.orb,n.id,h?1.25:.5)});
+ orbit(0);nodes.forEach(n=>{n.p=n.p0.clone();n.pt=n.p0.clone()});
 }
-/* 「주변」: 고른 점은 제자리에 두고, 이어진 점은 그 둘레 구 위로(강의는 위쪽, 용어 · 도구는 아래쪽), 한 걸음 더 이어진 점은 바깥 구로 모여요 */
+function orbit(t){
+ const put=n=>{const o=n.orb,c=o.c.p0,b=o.u?o:o.c,a=o.a+o.v*t,x=Math.cos(a)*o.r,z=Math.sin(a)*o.r;n.p0.set(c.x+b.u.x*x+b.w.x*z,c.y+b.u.y*x+b.w.y*z,c.z+b.u.z*x+b.w.z*z)};
+ lessons.forEach(put);D3.sat.forEach(put)}
+/* 「주변」: 고른 점은 제자리에 두고, 이어진 점은 그 둘레 구 위로, 한 걸음 더 이어진 점은 바깥 구로 모여요 */
 function targets3(){
  const V=THREE.Vector3,L=D3.L,fib=(k,N)=>{const y=N>1?1-2*(k+.5)/N:0,r=Math.sqrt(1-y*y),a=k*2.39996;return new V(Math.cos(a)*r,y,Math.sin(a)*r)};
  nodes.forEach(n=>n.pt.copy(n.p0));
@@ -672,65 +682,148 @@ function targets3(){
   const par=n=>{let b=1e9;for(const id of nb.get(n.id))if(pos1.has(id))b=Math.min(b,pos1.get(id));return b};
   r2.sort((a,b)=>par(a)-par(b)||ord(a,b));const R2=R1+Math.max(140,Math.sqrt(r2.length)*26);
   r2.forEach((n,k)=>n.pt.copy(c).addScaledVector(fib(k,r2.length),R2))}
- const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:650;
+ const ms=RM.matches?0:650;
  nodes.forEach(n=>{n.ps=n.p.clone()});D3.morph={t0:performance.now(),ms};D3.dirty=true}
-function mat3(){const M=new THREE.Matrix4();nodes.forEach(n=>{const s=n.v3?n.r3*(n.lit?1:D3.soft?.8:.55)*(n.type==='tool'?.85:n.type==='concept'?1.25:1):1e-4;M.makeScale(s,s,s).setPosition(n.p.x,n.p.y,n.p.z);n.m3.setMatrixAt(n.i3,M)});D3.meshes.forEach(m=>m.instanceMatrix.needsUpdate=true)}
-function lines3(){const a=D3.base.geometry.attributes.position.array;D3.E.forEach(([x,y],i)=>{a[i*6]=x.p.x;a[i*6+1]=x.p.y;a[i*6+2]=x.p.z;a[i*6+3]=y.p.x;a[i*6+4]=y.p.y;a[i*6+5]=y.p.z});
- D3.base.geometry.attributes.position.needsUpdate=true;D3.base.geometry.computeBoundingSphere();
- const h=[];for(const i of D3.hiI){const [x,y]=D3.E[i];h.push(x.p.x,x.p.y,x.p.z,y.p.x,y.p.y,y.p.z)}
- D3.hi.geometry.setAttribute('position',new THREE.Float32BufferAttribute(h,3));D3.hi.geometry.computeBoundingSphere();D3.rings.forEach(({n,s})=>s.position.copy(n.p));D3.glows.forEach(({n,s})=>s.position.copy(n.p))}
+function mat3(){const M=D3.M||(D3.M=new THREE.Matrix4());for(const n of nodes){const s=n.v3?n.r3:1e-4;M.makeScale(s,s,s).setPosition(n.p.x,n.p.y,n.p.z);n.m3.setMatrixAt(n.i3,M)}D3.meshes.forEach(m=>m.instanceMatrix.needsUpdate=true)}
+function lines3(){const a=D3.base.geometry.attributes.position.array,E=D3.E;for(let i=0;i<E.length;i++){const x=E[i][0].p,y=E[i][1].p,j=i*6;a[j]=x.x;a[j+1]=x.y;a[j+2]=x.z;a[j+3]=y.x;a[j+4]=y.y;a[j+5]=y.z}
+ D3.base.geometry.attributes.position.needsUpdate=true;
+ const h=D3.hi.geometry.attributes.position.array;let k=0;for(const i of D3.hiI){const x=E[i][0].p,y=E[i][1].p;h[k++]=x.x;h[k++]=x.y;h[k++]=x.z;h[k++]=y.x;h[k++]=y.y;h[k++]=y.z}
+ D3.hi.geometry.attributes.position.needsUpdate=true;D3.hi.geometry.setDrawRange(0,D3.hiI.length*2);
+ for(const o of D3.pin)o.s.position.copy(o.n.p)}
+const VS_BODY=`attribute vec3 aCol;attribute vec4 aP;attribute vec3 aSun;
+varying vec3 vN,vO,vC,vW,vL;varying vec4 vP;varying float vD;
+void main(){vec4 wp=modelMatrix*instanceMatrix*vec4(position,1.);vO=position;vN=normal;vW=wp.xyz;vC=aCol;vP=aP;
+ vL=normalize(aSun-instanceMatrix[3].xyz+vec3(1e-4));vec4 mv=viewMatrix*wp;vD=-mv.z;gl_Position=projectionMatrix*mv;}`;
+const FS_BODY=`uniform float uT,uFogN,uFogF;uniform vec3 uFogC;
+varying vec3 vN,vO,vC,vW,vL;varying vec4 vP;varying float vD;
+float h(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+  mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n3(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
+void main(){float seed=vP.x,mode=vP.y,st=vP.z;vec3 N=normalize(vN),V=normalize(cameraPosition-vW),col;float nv=max(dot(N,V),0.);
+ if(mode>2.5){   // 별: 끓는 표면
+  float t=uT*.07,g=fbm(vO*3.2+vec3(seed*17.,t,-t)),g2=fbm(vO*8.-vec3(t*1.6,seed*5.,t));
+  col=mix(vC*1.05,vec3(1.,.97,.9),.22+.5*g)+vC*pow(1.-nv,2.)*.9+(g2-.5)*.45;
+ }else if(mode>1.5){   // 정거장: 각진 금속
+  float d=max(dot(N,vL),0.);col=vC*(.5+.7*d)+vec3(.25)*pow(max(dot(reflect(-vL,N),V),0.),10.);
+ }else{
+  float a=uT*(.04+.09*fract(seed*7.3))+seed*40.,c=cos(a),s=sin(a);vec3 p=vec3(c*vO.x+s*vO.z,vO.y,-s*vO.x+c*vO.z),base;   // 자전
+  if(mode>.5){float n=fbm(p*4.+seed*31.);base=mix(vec3(.42,.45,.5),vC,.5)*(.5+.85*n);}   // 달
+  else if(fract(seed*13.7)<.42){   // 가스 행성: 줄무늬
+   float w=fbm(p*vec3(2.2,2.,2.2)+seed*9.),b=sin((p.y*(4.5+6.*fract(seed*3.1))+w*1.8)*3.14159);
+   base=mix(vC*.7,mix(vC.gbr*.55+vC*.5,vec3(1.,.95,.85),.4),smoothstep(-.7,.8,b))*(.8+.4*fbm(p*6.+seed));
+  }else{   // 암석 행성: 바다 · 땅 · 구름 · 극지방
+   float n=fbm(p*2.3+seed*23.),m=smoothstep(.47,.55,n);
+   base=mix(vC*.42+vec3(.01,.04,.1),mix(vC,vec3(.95,.9,.78),.35)*(.65+.7*fbm(p*7.+seed*5.)),m);
+   base=mix(base,vec3(1.),smoothstep(.55,.74,fbm(p*3.4+vec3(uT*.015,seed*3.,0.)))*.55);
+   base=mix(base,vec3(.92,.96,1.),smoothstep(.76,.9,abs(p.y)));
+  }
+  float day=smoothstep(-.18,.38,dot(N,vL)),gs=dot(base,vec3(.3,.5,.2));
+  base=mix(vec3(gs)*vec3(.5,.56,.7),base,st);   // 아직 공개 전인 행성은 빛을 덜 받은 잿빛
+  col=base*(.05+1.2*day*mix(.42,1.,st))+vC*pow(1.-nv,2.6)*(.2+.9*day)*st*(mode>.5?.35:1.)+vec3(.2,.26,.42)*pow(1.-nv,3.)*.3*(1.-st);   // 대기 테두리(공개 전 행성은 옅은 윤곽만)
+ }
+ col*=vP.w;col=mix(col,uFogC,smoothstep(uFogN,uFogF,vD)*.8);gl_FragColor=vec4(col,1.);}`;
+const VS_DUST=`attribute vec3 aC;attribute vec2 aS;uniform float uK;varying vec4 vC;
+void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=-mv.z,px=aS.x*uK/max(d,1.),t=clamp(px/1.6,.2,1.);
+ vC=vec4(aC,aS.y*smoothstep(90.,620.,d)*min(1.,150./max(px,1.))*t*t);gl_PointSize=clamp(px,1.6,150.);gl_Position=projectionMatrix*mv;}`;
+const VS_STAR=`attribute vec3 aC;attribute vec2 aS;uniform float uT,uPx;varying vec4 vC;
+void main(){vC=vec4(aC,.7+.3*sin(uT*(.5+aS.y*1.7)+aS.y*50.));gl_PointSize=aS.x*uPx;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const FS_STAR=`varying vec4 vC;void main(){float r=length(gl_PointCoord-.5)*2.,a=smoothstep(1.,.15,r);gl_FragColor=vec4(vC.rgb*vC.a*a,1.);}`;
+const FS_PT=`varying vec4 vC;void main(){float r=length(gl_PointCoord-.5)*2.,a=pow(max(0.,1.-r),1.7);gl_FragColor=vec4(vC.rgb*vC.a*a,1.);}`;
 function init3(){
  if(D3.ok!==null)return D3.ok;
  if(!window.THREE||!glOK())return D3.ok=false;
  try{
-  const T=THREE,R=D3.R=new T.WebGLRenderer({canvas:cv3,antialias:true,alpha:true});
+  const T=THREE,R=D3.R=new T.WebGLRenderer({canvas:cv3,antialias:true,alpha:false});
   R.setPixelRatio(Math.min(2,devicePixelRatio||1));
-  const sc=D3.sc=new T.Scene(),cam=D3.cam=new T.PerspectiveCamera(40,1,2,20000);
-  D3.P=pal3();sc.fog=new T.Fog(D3.P.bg,1000,4000);D3.tg=new T.Vector3();
-  sc.add(new T.AmbientLight(0xffffff,.68));const dl=new T.DirectionalLight(0xffffff,.5);dl.position.set(.6,1,1.2);cam.add(dl);sc.add(cam);
+  const sc=D3.sc=new T.Scene(),cam=D3.cam=new T.PerspectiveCamera(40,1,2,60000),P=D3.P=pal3();
+  R.setClearColor(P.bg,1);sc.fog=new T.Fog(P.bg,1000,6000);D3.tg=new T.Vector3();sc.add(cam);
   layout3();
-  // 0 공개된 강의 · 부(꽉 찬 공) / 1 용어(마름모) / 2 도구(상자) / 3 아직 공개 전인 강의(비치는 공)
-  const kindOf=n=>n.type==='concept'?1:n.type==='tool'?2:n.type==='lesson'&&n.status!=='done'?3:0,sg=new T.SphereGeometry(1,18,12),geo=[sg,new T.OctahedronGeometry(1),new T.BoxGeometry(1.5,1.5,1.5),sg];
-  D3.meshes=geo.map((gm,k)=>{const L=nodes.filter(n=>kindOf(n)===k),m=new T.InstancedMesh(gm,new T.MeshLambertMaterial(k===3?{transparent:true,opacity:.35,depthWrite:false}:{}),Math.max(1,L.length));
-   L.forEach((n,i)=>{n.m3=m;n.i3=i});m.setColorAt(0,new T.Color());sc.add(m);return m});
+  const G=D3.G,parts=G.parts,U=D3.U={uT:{value:0},uFogC:{value:P.bg},uFogN:{value:1000},uFogF:{value:6000},uK:{value:800},uPx:{value:R.getPixelRatio()}};
+  // 0 행성(강의) / 1 달(용어) / 2 정거장(도구) / 3 별(부)
+  const bodyMat=new T.ShaderMaterial({uniforms:U,vertexShader:VS_BODY,fragmentShader:FS_BODY});
+  const kindOf=n=>n.type==='lesson'?0:n.type==='concept'?1:n.type==='tool'?2:3,geo=[new T.SphereGeometry(1,36,24),new T.SphereGeometry(1,14,10),new T.OctahedronGeometry(1.15),new T.SphereGeometry(1,36,24)];
+  const stOf=n=>n.type==='lesson'?(n.status==='done'?1:n.status==='soon'?.62:n.status==='next'?.5:.2):n.type==='concept'?(n.home?(n.home.status==='done'?1:hot(n.home)?.7:.35):.6):1;
+  D3.meshes=geo.map((gm,k)=>{const L=nodes.filter(n=>kindOf(n)===k),N=Math.max(1,L.length),m=new T.InstancedMesh(gm,bodyMat,N);
+   for(const [nm,sz] of [['aCol',3],['aP',4],['aSun',3]])gm.setAttribute(nm,new T.InstancedBufferAttribute(new Float32Array(N*sz),sz));
+   L.forEach((n,i)=>{n.m3=m;n.i3=i;const s=(n.sun||n).p0;gm.attributes.aSun.setXYZ(i,s.x,s.y,s.z);gm.attributes.aP.setXYZW(i,hash(n.id+'seed'),k,stOf(n),1)});
+   m.frustumCulled=false;sc.add(m);return m});
+  // 이어진 선: 별–행성, 행성–제 달 사이는 평소에 그리지 않고, 고르면 밝게 보여요
   const idOf=x=>typeof x==='object'?x.id:x;
   D3.E=links.map(l=>[byId.get(idOf(l.source)),byId.get(idOf(l.target))]);
-  const pos=new Float32Array(D3.E.length*6);D3.E.forEach(([a,b],i)=>pos.set([a.p.x,a.p.y,a.p.z,b.p.x,b.p.y,b.p.z],i*6));
-  const lg=new T.BufferGeometry();lg.setAttribute('position',new T.BufferAttribute(pos,3));
-  D3.base=new T.LineSegments(lg,new T.LineBasicMaterial({transparent:true,opacity:.14,depthWrite:false}));
-  D3.hi=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({transparent:true,opacity:.9,depthWrite:false}));sc.add(D3.base,D3.hi);
-  // 강의 순서 실: 공개한 곳까지는 산호색, 그 뒤는 옅은 회색
-  const last=lessons.reduce((k,n,i)=>n.status==='done'?i:k,-1),tube=(arr,r)=>new T.TubeGeometry(new T.CatmullRomCurve3(arr.map(n=>n.p),false,'centripetal'),arr.length*6,r,6,false);
-  D3.pub=lessons.slice(0,last+1);
-  D3.t1=new T.Mesh(last>0?tube(D3.pub,1.7):new T.BufferGeometry(),new T.MeshBasicMaterial({transparent:true,opacity:.9,vertexColors:true}));
-  D3.t2=new T.Mesh(tube(lessons.slice(Math.max(0,last)),1),new T.MeshBasicMaterial({transparent:true,opacity:.4,depthWrite:false}));sc.add(D3.t1,D3.t2);
-  const cr=document.createElement('canvas');cr.width=cr.height=128;const x=cr.getContext('2d');x.strokeStyle='#fff';x.lineWidth=9;x.beginPath();x.arc(64,64,52,0,Math.PI*2);x.stroke();
+  D3.Eq=D3.E.map(([a,b])=>a.type==='part'||b.type==='part'||a.home===b||b.home===a||a.type==='tool'||b.type==='tool');
+  const mkLines=(op)=>{const g=new T.BufferGeometry(),at=new T.BufferAttribute(new Float32Array(D3.E.length*6),3);at.setUsage(T.DynamicDrawUsage);g.setAttribute('position',at);
+   const o=new T.LineSegments(g,new T.LineBasicMaterial({transparent:true,opacity:op,depthWrite:false,blending:T.AdditiveBlending}));o.frustumCulled=false;sc.add(o);return o};
+  D3.base=mkLines(.1);D3.base.material.color.set(0x8fb0ff);D3.hi=mkLines(.95);D3.hiI=[];
+  // 항로: 은하 중심에서 별을 차례로 지나요. 공개한 별까지는 그 별의 색, 그 뒤는 옅은 회색
+  const lastI=lessons.reduce((k,n,i)=>n.status==='done'?i:k,-1);D3.lastDone=lastI>=0?lessons[lastI]:null;
+  const pi=D3.lastDone?parts.indexOf(byId.get(D3.lastDone.part)):-1,path=[new T.Vector3(),...parts.map(p=>p.p0)];
+  const tube=(arr,r)=>new T.TubeGeometry(new T.CatmullRomCurve3(arr,false,'centripetal'),arr.length*24,r,6,false);
+  D3.pub=parts.slice(0,pi+1);
+  D3.t1=new T.Mesh(pi>=0?tube(path.slice(0,pi+2),1.9):new T.BufferGeometry(),new T.MeshBasicMaterial({transparent:true,opacity:.9,vertexColors:true}));
+  D3.t2=new T.Mesh(tube(path.slice(Math.max(0,pi+1)),1.1),new T.MeshBasicMaterial({transparent:true,opacity:.4,depthWrite:false}));sc.add(D3.t1,D3.t2);
+  // 궤도 고리
+  parts.forEach(p=>{const g=new T.Group();p.rs.forEach(r=>{const a=[];for(let i=0;i<=128;i++){const t=i/128*6.28319,x=Math.cos(t)*r,z=Math.sin(t)*r;a.push(p.p0.x+p.u.x*x+p.w.x*z,p.p0.y+p.u.y*x+p.w.y*z,p.p0.z+p.u.z*x+p.w.z*z)}
+    const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(a,3));g.add(new T.Line(bg,new T.LineBasicMaterial({color:P.pt[p.id],transparent:true,opacity:.26,depthWrite:false})))});
+   p.ringG=g;sc.add(g)});
+  // 빛 번짐 · 고리 그림
+  const cr=document.createElement('canvas');cr.width=cr.height=256;const x=cr.getContext('2d');x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.arc(128,128,120,0,Math.PI*2);x.stroke();
   const tex=new T.CanvasTexture(cr),ring=s=>{const sp=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sp.scale.set(s,s,1);sc.add(sp);return sp};
-  D3.rings=lessons.filter(n=>n.core||n.status==='soon'||n.status==='next').map(n=>{const s=ring(n.r3*(n.core?2.5:2.9));s.position.copy(n.p);return{n,s}});
-  D3.halo=ring(1);
   const cg=document.createElement('canvas');cg.width=cg.height=128;const xg=cg.getContext('2d'),gr=xg.createRadialGradient(64,64,0,64,64,64);
-  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');xg.fillStyle=gr;xg.fillRect(0,0,128,128);
-  const gtex=new T.CanvasTexture(cg),glow=()=>{const sp=new T.Sprite(new T.SpriteMaterial({map:gtex,transparent:true,depthWrite:false}));sc.add(sp);return sp};
-  D3.glows=lessons.filter(n=>n.status==='done').map(n=>{const s=glow();s.position.copy(n.p);const k=n.r3*4;s.scale.set(k,k,1);return{n,s}});
-  D3.tw=[];for(let i=0;i<60;i++){const s=glow();s.visible=false;D3.tw.push(s)}
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.18,'rgba(255,255,255,.55)');gr.addColorStop(.45,'rgba(255,255,255,.14)');gr.addColorStop(1,'rgba(255,255,255,0)');xg.fillStyle=gr;xg.fillRect(0,0,128,128);
+  const gtex=new T.CanvasTexture(cg),glow=(s,op=1,col)=>{const sp=new T.Sprite(new T.SpriteMaterial({map:gtex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:op}));if(col)sp.material.color.set(col);if(s)sp.scale.set(s,s,1);sc.add(sp);return sp};
+  D3.rings=lessons.filter(n=>n.status==='soon'||n.status==='next').map(n=>({n,s:ring(n.r3*2.7)}));
+  const rg=[new T.RingGeometry(1.5,1.86,72),new T.RingGeometry(1.95,2.2,72)];   // 강좌 전체를 관통하는 강의는 고리를 두른 행성
+  D3.belts=lessons.filter(n=>n.core).flatMap(n=>rg.map((g,i)=>{const s=new T.Mesh(g,new T.MeshBasicMaterial({transparent:true,side:T.DoubleSide,depthWrite:false}));s.rotation.set(-1.32,0,.3);s.scale.setScalar(n.r3);s.k=i?.22:.42;sc.add(s);return{n,s}}));
+  D3.glows=lessons.filter(n=>n.status==='done').map(n=>({n,s:glow(n.r3*3.8)}));
+  D3.sung=parts.map(n=>({n,s:glow(n.r3*8.5)}));
+  D3.core=[glow(1100,.3,0xffc98a),glow(380,.42,0xfff1dc)];
+  // 은하 중심의 이름: 글꼴이 늦게 오면 다시 그려요
+  const word=()=>{const c=document.createElement('canvas');c.width=1024;c.height=320;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';try{x.letterSpacing='14px'}catch(_){}
+   x.font='700 208px "IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif';x.shadowColor='rgba(6,8,22,.95)';x.shadowBlur=42;x.fillStyle='#fff8ec';for(let i=0;i<3;i++)x.fillText('언리얼',512,168);
+   x.shadowBlur=0;x.fillText('언리얼',512,168);return c};
+  const wt=new T.CanvasTexture(word());D3.word=new T.Sprite(new T.SpriteMaterial({map:wt,transparent:true,depthWrite:false,opacity:.96}));D3.word.scale.set(430,134,1);D3.word.renderOrder=6;sc.add(D3.word);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{wt.image=word();wt.needsUpdate=true;D3.dirty=true});
+  D3.halo=ring(1);D3.beacon=ring(1);D3.beacon.visible=false;
+  D3.pin=[...D3.rings,...D3.belts,...D3.glows,...D3.sung];
+  D3.tw=[];for(let i=0;i<60;i++){const s=glow(0);s.visible=false;D3.tw.push(s)}
+  // 은하 먼지: 나선 팔 두 줄 + 가운데 볼록한 곳 + 원반에 흩어진 별. 강의가 놓인 팔은 지나가는 별의 색을 띠어요
+  let sd=20261205;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},gs=()=>(rnd()+rnd()+rnd()+rnd()-2)/.5774;
+  const dp=[],dc=[],ds=[],put=(px,py,pz,c,k,size,al)=>{dp.push(px,py,pz);dc.push(c.r*k,c.g*k,c.b*k);ds.push(size,al)};
+  const cool=new T.Color(.55,.68,1),pink=new T.Color(1,.42,.66),vio=new T.Color(.62,.47,1),warm=new T.Color(1,.84,.6),c=new T.Color(),t0=-3.3,t1=G.thEnd+1.5;
+  const near=t=>{let b=parts[0];for(const p of parts)if(Math.abs(p.th-t)<Math.abs(b.th-t))b=p;return b};
+  for(let i=0;i<16000;i++){const arm=i%2,t=t0+rnd()*(t1-t0),r=G.r0+G.k*t,an=t+arm*Math.PI,sg=20+r*.052,u=rnd();
+   c.copy(cool);if(u<.1)c.copy(pink);else if(arm)c.lerp(vio,rnd()*.8);else c.lerp(P.pt[near(t).id],.25+rnd()*.5);
+   const big=rnd();put(Math.cos(an)*r+gs()*sg,gs()*(9+r*.014),Math.sin(an)*r+gs()*sg,c,.35+rnd()*.65,big<.93?5+rnd()*16:26+rnd()*46,big<.93?.5:.11)}
+  for(let i=0;i<34;i++){const arm=i%2,t=t0+.4+rnd()*(t1-t0-.4),r=G.r0+G.k*t,an=t+arm*Math.PI;c.copy(rnd()<.4?pink:arm?vio:P.pt[near(t).id]).lerp(cool,.3);   // 성운
+   put(Math.cos(an)*r+gs()*40,gs()*12,Math.sin(an)*r+gs()*40,c,1,240+rnd()*220,.05+rnd()*.035)}
+  for(let i=0;i<3600;i++){const r=Math.abs(gs())*120+rnd()*40,a=rnd()*6.283,e=(rnd()-.5)*1.1;c.copy(warm).lerp(pink,rnd()*.25);
+   put(Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r*.55,Math.sin(a)*Math.cos(e)*r,c,.4+rnd()*.6,6+rnd()*26,.19)}
+  for(let i=0;i<2200;i++){const r=Math.sqrt(rnd())*(G.r0+G.k*t1+120),a=rnd()*6.283;c.setRGB(.85+rnd()*.15,.88+rnd()*.12,1);put(Math.cos(a)*r,gs()*34,Math.sin(a)*r,c,.5+rnd()*.5,2.2+rnd()*3.4,.9)}
+  const mkPts=(pos,col,sz,vs,fs=FS_PT)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('aC',new T.Float32BufferAttribute(col,3));g.setAttribute('aS',new T.Float32BufferAttribute(sz,2));
+   const o=new T.Points(g,new T.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));o.frustumCulled=false;sc.add(o);return o};
+  D3.dust=mkPts(dp,dc,ds,VS_DUST);
+  const sp=[],scol=[],ss=[];for(let i=0;i<2800;i++){const y=rnd()*2-1,a=rnd()*6.283,r=Math.sqrt(1-y*y),k=.5+rnd()*.5,w=rnd();sp.push(Math.cos(a)*r,y,Math.sin(a)*r);
+   scol.push(k*(w<.2?1:.86),k*.9,k*(w>.7?1:.84));ss.push(1.9+Math.pow(rnd(),6)*3.4,rnd())}
+  D3.stars=mkPts(sp,scol,ss,VS_STAR,FS_STAR);D3.stars.renderOrder=-2;
   bind3();
   new ResizeObserver(size3).observe(gEl);
-  const re=()=>{if(D3.ok)applyPal3()};matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);
-  new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   D3.ok=true;applyPal3();rot3();return true
  }catch(e){console.error(e);return D3.ok=false}
 }
-function tint3(){   // 공개한 구간의 실을 그 자리 강의의 부 색으로 칠해요
- const g=D3.t1.geometry,pos=g.attributes&&g.attributes.position;if(!pos||D3.pub.length<2)return;
- const seg=g.parameters.tubularSegments,rad=g.parameters.radialSegments,curve=g.parameters.path,N=D3.pub.length,col=new Float32Array(pos.count*3);
- for(let i=0;i<=seg;i++){const t=curve.getUtoTmapping(i/seg),k=Math.min(N-1,Math.round(t*(N-1))),c=D3.P.pt[D3.pub[k].part]||D3.P.done;
+function tint3(){   // 공개한 구간의 항로를 지나는 별의 색으로 칠해요
+ const g=D3.t1.geometry,pos=g.attributes&&g.attributes.position;if(!pos||!D3.pub.length)return;
+ const seg=g.parameters.tubularSegments,rad=g.parameters.radialSegments,curve=g.parameters.path,N=D3.pub.length+1,col=new Float32Array(pos.count*3);
+ for(let i=0;i<=seg;i++){const t=curve.getUtoTmapping(i/seg),k=Math.max(0,Math.min(N-1,Math.round(t*(N-1)))-1),c=D3.P.pt[D3.pub[k].id]||D3.P.done;
   for(let j=0;j<=rad;j++){const v=(i*(rad+1)+j)*3;col[v]=c.r;col[v+1]=c.g;col[v+2]=c.b}}
  g.setAttribute('color',new THREE.BufferAttribute(col,3))}
-function applyPal3(){const P=D3.P=pal3();D3.meshes[3].material.opacity=P.dark?.3:.42;D3.sc.fog.color.copy(P.bg);D3.base.material.color.copy(P.ink);tint3();D3.t2.material.color.copy(P.plan);
- D3.rings.forEach(({n,s})=>s.material.color.copy(n.core?P.ink:(P.pt[n.part]||P.done)));
- const bl=P.dark?THREE.AdditiveBlending:THREE.NormalBlending;   // 밝은 바탕에서는 더해도 안 보여서 보통으로 겹쳐요
- [...D3.glows.map(g=>g.s),...D3.tw].forEach(s=>{s.material.blending=bl;s.material.needsUpdate=true});
- D3.glows.forEach(({n,s})=>s.material.color.copy(P.pt[n.part]||P.done));style3()}
+function applyPal3(){const P=D3.P,W=new THREE.Color(1,1,1);
+ nodes.forEach(n=>{const c=col3(n);n.m3.geometry.attributes.aCol.setXYZ(n.i3,c.r,c.g,c.b)});D3.meshes.forEach(m=>m.geometry.attributes.aCol.needsUpdate=true);
+ tint3();D3.t2.material.color.copy(P.plan);
+ D3.rings.forEach(({n,s})=>s.material.color.copy(P.pt[n.part]||P.done));D3.belts.forEach(({n,s})=>s.material.color.copy(P.pt[n.part]||P.done).lerp(W,.45));
+ D3.glows.forEach(({n,s})=>s.material.color.copy(P.pt[n.part]||P.done));D3.sung.forEach(({n,s})=>s.material.color.copy(P.pt[n.id]||P.done));
+ if(D3.lastDone)D3.beacon.material.color.copy(P.pt[D3.lastDone.part]||P.done).lerp(W,.5);style3()}
 function bind3(){
  const P=D3.ptr;let down=null;
  cv3.addEventListener('pointerdown',e=>{try{cv3.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});D3.anim=null;D3.vth=D3.vph=0;tipEl.hidden=true;
@@ -746,23 +839,25 @@ function bind3(){
  cv3.addEventListener('pointerup',up);cv3.addEventListener('pointercancel',up);
  cv3.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&D3.hov){D3.hov=null;tipEl.hidden=true;cv3.style.cursor='';style3()}});
  cv3.addEventListener('contextmenu',e=>e.preventDefault());
- // 마우스가 지도 위에 오면 회전을 멈추고, 벗어나면 다시 돌아요(버튼 · 필터 위도 지도 위로 쳐요)
+ // 마우스가 지도 위에 오면 은하 회전을 멈추고, 벗어나면 다시 돌아요(버튼 · 필터 위도 지도 위로 쳐요)
  gEl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')D3.over=true});
  gEl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){D3.over=false;D3.dirty=true}});
  cv3.addEventListener('wheel',e=>{e.preventDefault();D3.anim=null;D3.dist=clampD(D3.dist*Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0016));D3.dirty=true},{passive:false});
 }
-function pan3(dx,dy){const c=D3.cam,s=D3.dist*Math.tan(c.fov*Math.PI/360)*2/D3.reg.H,v=new THREE.Vector3();
+function pan3(dx,dy){const c=D3.cam,s=D3.dist*Math.tan(c.fov*Math.PI/360)*2/D3.reg.H,v=new THREE.Vector3();D3.follow=null;
  v.setFromMatrixColumn(c.matrixWorld,0);D3.tg.addScaledVector(v,-dx*s);v.setFromMatrixColumn(c.matrixWorld,1);D3.tg.addScaledVector(v,dy*s);D3.vth=D3.vph=0}
 function rot3(){$('rot').setAttribute('aria-pressed',D3.spin)}
 function zoom3(f){if(!is3d())return;D3.anim=null;D3.dist=clampD(D3.dist*f);D3.dirty=true}
 function size3(){if(!D3.ok)return;const W=gEl.clientWidth,H=gEl.clientHeight;if(!W||!H)return;D3.R.setSize(W,H,false);D3.cam.aspect=W/H;off3()}
-/* 휴대폰에서 노트가 아래를 덮으면, 보이는 윗부분의 가운데가 탑의 가운데가 되게 화면을 옮겨요 */
+/* 휴대폰에서 노트가 아래를 덮으면, 보이는 윗부분의 가운데가 은하의 가운데가 되게 화면을 옮겨요 */
 function off3(){const W=gEl.clientWidth,H=gEl.clientHeight;if(!W||!H)return;const [,Hv]=viewSize(),I=insets(),xc=I.l+(W-I.l-I.r)/2,hh=Math.max(80,Hv-I.t-I.b),yc=I.t+hh/2;
  D3.cam.setViewOffset(W,H,W/2-xc,H/2-yc,W,H);D3.reg={w:W-I.l-I.r,h:hh,W,H};D3.dirty=true}
-function cam3(){const c=D3.cam,sp=Math.sin(D3.ph),t=D3.tg,d=D3.dist;
+function cam3(){const c=D3.cam,sp=Math.sin(D3.ph),t=D3.tg,d=D3.dist,f=D3.sc.fog;
  c.position.set(t.x+d*sp*Math.sin(D3.th),t.y+d*Math.cos(D3.ph),t.z+d*sp*Math.cos(D3.th));c.lookAt(t);
- c.near=Math.max(1,d*.02);c.far=d*8;c.updateProjectionMatrix();c.updateMatrixWorld();D3.sc.fog.near=d*.75;D3.sc.fog.far=d+Math.max(900,d*1.6)}
-function fly(tg,d,ms){if(!ms){D3.tg.copy(tg);D3.dist=d;D3.anim=null}else D3.anim={t0:performance.now(),ms,a:D3.tg.clone(),b:tg.clone(),da:D3.dist,db:d};D3.dirty=true}
+ c.near=Math.max(.5,d*.02);c.far=d*8+6000;c.updateProjectionMatrix();c.updateMatrixWorld();f.near=d*.9;f.far=d+Math.max(2800,d*1.8);
+ D3.U.uFogN.value=f.near;D3.U.uFogF.value=f.far;D3.U.uK.value=D3.reg.H*D3.R.getPixelRatio()/(2*Math.tan(c.fov*Math.PI/360));
+ D3.stars.position.copy(c.position);D3.stars.scale.setScalar(d*3+800)}
+function fly(tg,d,ms,node){D3.follow=node||null;if(!ms){D3.tg.copy(tg);D3.dist=d;D3.anim=null}else D3.anim={t0:performance.now(),ms,a:D3.tg.clone(),b:tg.clone(),fn:node||null,da:D3.dist,db:d};D3.dirty=true}
 /* 고른 점들이 (라벨 자리까지) 보이는 영역에 꼭 들어오는 거리와 가운데를 계산해요 */
 function fit3(list,ms=650,pad=1){
  if(!list.length||!D3.reg)return;cam3();const T=THREE,c=D3.cam,R=new T.Vector3().setFromMatrixColumn(c.matrixWorld,0),U=new T.Vector3().setFromMatrixColumn(c.matrixWorld,1),F=new T.Vector3().setFromMatrixColumn(c.matrixWorld,2);
@@ -772,19 +867,28 @@ function fit3(list,ms=650,pad=1){
  let d=0;for(const p of Q)d=Math.max(d,(Math.abs(p.x-cx)+p.r)/tx+p.z,(Math.abs(p.y-cy)+p.r)/ty+p.z);
  fly(c0.clone().addScaledVector(R,cx).addScaledVector(U,cy),Math.max(120,d),ms)}
 function active3(on){D3.on=on;g3.hidden=!on;svgEl.style.display=on?'none':'';
- if(on){size3();cancelAnimationFrame(D3.raf);D3.raf=requestAnimationFrame(frame)}else{cancelAnimationFrame(D3.raf);D3.raf=0;tipEl.hidden=true}}
-function frame(){
+ if(on){size3();D3.last=0;cancelAnimationFrame(D3.raf);D3.raf=requestAnimationFrame(frame)}else{cancelAnimationFrame(D3.raf);D3.raf=0;tipEl.hidden=true}}
+function frame(now){
  D3.raf=requestAnimationFrame(frame);if(document.hidden)return;
- if(D3.anim){const a=D3.anim,u=Math.min(1,(performance.now()-a.t0)/a.ms),e=u*u*(3-2*u);D3.tg.lerpVectors(a.a,a.b,e);D3.dist=a.da*Math.pow(a.db/a.da,e);if(u>=1)D3.anim=null;D3.dirty=true}
+ const still=RM.matches,dt=Math.min(.1,Math.max(0,(now-(D3.last||now))/1000));D3.last=now;
+ if(D3.anim){const a=D3.anim,u=Math.max(0,Math.min(1,(performance.now()-a.t0)/a.ms)),e=u*u*(3-2*u);D3.tg.lerpVectors(a.a,a.fn?a.fn.p:a.b,e);D3.dist=a.da*Math.pow(a.db/a.da,e);
+  if(a.th1!=null){D3.th=a.th0+(a.th1-a.th0)*e;D3.ph=a.ph0+(a.ph1-a.ph0)*e}if(u>=1)D3.anim=null;D3.dirty=true}
+ else if(D3.follow&&D3.follow.v3&&!D3.L)D3.tg.lerp(D3.follow.p,.3);   // 고른 행성이 궤도를 돌아도 화면 가운데에 있어요
  if(!D3.ptr.size&&(Math.abs(D3.vth)>1e-5||Math.abs(D3.vph)>1e-5)){D3.th+=D3.vth;D3.ph=clampPh(D3.ph+D3.vph);D3.vth*=.9;D3.vph*=.9;D3.dirty=true}
- if(D3.spin&&!D3.over&&!D3.ptr.size&&performance.now()>D3.idle){D3.th+=.0018;D3.dirty=true}
+ if(D3.spin&&!D3.over&&!D3.ptr.size&&performance.now()>D3.idle&&!(D3.anim&&D3.anim.th1!=null)){D3.th+=.0009;D3.dirty=true}
  if(D3.morph){const u=D3.morph.ms?Math.min(1,(performance.now()-D3.morph.t0)/D3.morph.ms):1,e=u*u*(3-2*u);nodes.forEach(n=>n.p.lerpVectors(n.ps,n.pt,e));
   if(u>=1){D3.morph=null;D3.t1.visible=D3.t2.visible=!!D3.thr}mat3();lines3();D3.dirty=true}
+ else if(!D3.L&&!still){D3.time+=dt;orbit(D3.time);for(const n of nodes){n.p.copy(n.p0);n.pt.copy(n.p0)}mat3();lines3();D3.dirty=true}   // 행성은 별을, 달은 행성을 돌아요
  if(D3.hovEv){const e=D3.hovEv,n=pick3(e.clientX,e.clientY);D3.hovEv=null;if(n!==D3.hov){D3.hov=n;cv3.style.cursor=n?'pointer':'';style3()}n?showTip(e,n):tipEl.hidden=true}
- if(D3.twN&&D3.twN.length){const t=performance.now()/1000,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;   // 검색에 걸린 점이 반짝여요
-  D3.twN.forEach((n,i)=>{const s=D3.tw[i],w=rm?.7:.5+.5*Math.sin(t*4.2+s.ph),k=n.r3*(5+4*w);s.position.copy(n.p);s.scale.set(k,k,1);s.material.opacity=(D3.P.dark?.35:.25)+.55*w});D3.dirty=true}
+ const ts=now/1000;
+ if(D3.twN&&D3.twN.length){   // 검색에 걸린 점이 반짝여요
+  D3.twN.forEach((n,i)=>{const s=D3.tw[i],w=still?.7:.5+.5*Math.sin(ts*4.2+s.ph),k=Math.max(Math.max(n.r3,5)*(5+4*w),D3.dist*(.06+.045*w));s.position.copy(n.p);s.scale.set(k,k,1);s.material.opacity=.55+.45*w});D3.dirty=true}
+ if(!still){D3.U.uT.value=ts;D3.dirty=true}
  if(!D3.dirty)return;D3.dirty=false;cam3();
- D3.halo.visible=!!(sel&&sel.v3);if(D3.halo.visible){D3.halo.position.copy(sel.p);const s=sel.r3*3.3;D3.halo.scale.set(s,s,1)}
+ {const k=D3.tOp*Math.max(.22,Math.min(1,(D3.dist-200)/1100));D3.t1.material.opacity=.9*k;D3.t2.material.opacity=.45*k}   // 가까이 가면 항로는 옅게
+ D3.halo.visible=!!(sel&&sel.v3);if(D3.halo.visible){D3.halo.position.copy(sel.p);const s=sel.r3*(sel.type==='part'?2.7:3.3);D3.halo.scale.set(s,s,1)}
+ const lb=D3.lastDone,bw=still?.5:(ts*.55)%1;D3.beacon.visible=!!(lb&&lb.v3&&lb.lit&&!D3.L);   // 가장 최근에 공개한 행성에서 신호가 퍼져요
+ if(D3.beacon.visible){D3.beacon.position.copy(lb.p);const s=Math.max(lb.r3*(2.6+5*bw),D3.dist*(.008+.03*bw));D3.beacon.scale.set(s,s,1);D3.beacon.material.opacity=.85*(1-bw)}
  D3.R.render(D3.sc,D3.cam);labels3()}
 function pick3(cx,cy){
  const r=cv3.getBoundingClientRect(),x=cx-r.left,y=cy-r.top,H=r.height,W=r.width,c=D3.cam,th=Math.tan(c.fov*Math.PI/360),v=new THREE.Vector3(),tol=mobile()?20:9;
@@ -795,30 +899,36 @@ function pick3(cx,cy){
  if(best&&bd<=0)return best;
  for(const b of D3.pl)if(x>=b[0]-3&&x<=b[2]+3&&y>=b[1]-3&&y<=b[3]+3)return b[4];   // 이름을 눌러도 골라져요
  return best}
-const lab3=n=>n.type==='part'?n.label+(n.short?' '+n.short:''):n.type==='lesson'?(n.part==='intro'?n.num:no(n))+' '+shortT(n):n.title;
-/* 모양 다시 칠하기: 보이는 점 · 흐리게 할 점 · 강조할 선 · 이름표 후보 */
+const lab3=n=>n.type==='part'?n.label+(n.short?' '+n.short:''):n.type==='lesson'?(n.part==='intro'?n.num:no(n))+' '+shortT(n)+(n===D3.lastDone?' · 최신 공개':''):n.title;
+/* 모양 다시 칠하기: 보이는 천체 · 흐리게 할 천체 · 강조할 선 · 이름표 후보 */
 function style3(){
  if(!D3.ok)return;
- const T=THREE,P=D3.P,qq=q.value.trim()!=='',m=qq?new Set(match().map(n=>n.id)):null,foc=D3.hov||sel,near=foc?nb.get(foc.id):null;
+ const P=D3.P,qq=q.value.trim()!=='',m=qq?new Set(match().map(n=>n.id)):null,foc=D3.hov||sel,near=foc?nb.get(foc.id):null;
  let L=null;if(local>0&&sel){L=new Map([[sel.id,0]]);let fr=[sel];
   for(let d=1;d<=local;d++){const nx=[];for(const a of fr){if(d>1&&(a.type==='part'||a.type==='tool'))continue;for(const id of nb.get(a.id)){const b=byId.get(id);if(L.has(id)||!on[group(b)])continue;L.set(id,d);nx.push(b)}}fr=nx}}
  D3.L=L;const sig=L&&sel?sel.id+':'+[...L.keys()].join(','):'';if(sig!==D3.sig){D3.sig=sig;targets3()}
- const lit=n=>qq?m.has(n.id):(foc&&!L)?(n===foc||near.has(n.id)):true,c=new T.Color();
- D3.soft=qq;   // 검색일 때는 다른 점을 조금만 흐리게
- nodes.forEach((n,i)=>{const v=on[group(n)]&&(!L||L.has(n.id));n.v3=v;n.lit=v&&lit(n);c.copy(col3(n));if(!n.lit)c.lerp(P.bg,qq?.6:.8);n.m3.setColorAt(n.i3,c)});
- D3.glows.forEach(({n,s})=>{s.visible=n.v3;s.material.opacity=(n.lit?(P.dark?.6:.38):.06)});
+ const sys=foc&&!L?(foc.type==='part'?foc.id:foc.type==='lesson'?foc.part:foc.home?foc.home.part:null):null;   // 고른 천체가 있는 별의 식구는 조금만 흐리게
+ const lit=n=>qq?m.has(n.id):(foc&&!L)?(n===foc||near.has(n.id)):true;
+ nodes.forEach(n=>{const v=on[group(n)]&&(!L||L.has(n.id));n.v3=v;n.lit=v&&lit(n);
+  const mate=sys&&(n.part===sys||n.id===sys||(n.home&&n.home.part===sys));n.m3.geometry.attributes.aP.setW(n.i3,n.lit?1:qq?.4:mate?.6:.3)});
+ D3.meshes.forEach(x=>x.geometry.attributes.aP.needsUpdate=true);
+ D3.glows.forEach(({n,s})=>{s.visible=n.v3;s.material.opacity=n.lit?.55:.05});
+ D3.sung.forEach(({n,s})=>{s.visible=n.v3;s.material.opacity=n.lit?.95:n.id===sys?.6:.22});
+ D3.belts.forEach(({n,s})=>{s.visible=n.v3;s.material.opacity=n.lit?s.k:s.k*.25});
+ D3.G.parts.forEach(p=>{p.ringG.visible=!L&&p.v3;p.ringG.children.forEach(o=>o.material.opacity=(foc||qq)&&p.id!==sys?.1:p.id===sys?.5:.26)});
+ D3.dust.visible=!L;D3.dust.material.opacity=1;D3.core.forEach(s=>s.visible=!L);D3.word.visible=!L;
  D3.twN=qq?nodes.filter(n=>n.v3&&m.has(n.id)).slice(0,D3.tw.length):[];
- D3.tw.forEach((s,i)=>{const n=D3.twN[i];s.visible=!!n;if(n){s.material.color.copy(col3(n));s.ph=hash(n.id)*6.28}});
- mat3();D3.meshes.forEach(m=>m.instanceColor.needsUpdate=true);
+ D3.tw.forEach((s,i)=>{const n=D3.twN[i];s.visible=!!n;if(n){s.material.color.copy(col3(n)).lerp(new THREE.Color(1,1,1),.35);s.ph=hash(n.id)*6.28}});
+ mat3();
  const ix=[];D3.hiI=[];
- D3.E.forEach(([a,b],i)=>{if(!a.v3||!b.v3)return;if(foc&&foc.v3&&(a===foc||b===foc))D3.hiI.push(i);else ix.push(2*i,2*i+1)});
- D3.base.geometry.setIndex(ix);D3.base.material.opacity=L?.3:(foc||qq)?.05:.14;lines3();
- D3.hi.visible=D3.hiI.length>0;if(foc)D3.hi.material.color.copy(col3(foc));
- const th=!L&&(on.intro||on.main);D3.thr=th;D3.t1.visible=D3.t2.visible=th&&!D3.morph;D3.t1.material.opacity=(foc||qq)?.3:.9;D3.t2.material.opacity=(foc||qq)?.15:.4;
- D3.rings.forEach(({n,s})=>{s.visible=n.v3;s.material.opacity=n.lit?.95:.15});
- if(sel)D3.halo.material.color.copy(col3(sel));
+ D3.E.forEach(([a,b],i)=>{if(!a.v3||!b.v3)return;if(foc&&foc.v3&&(a===foc||b===foc))D3.hiI.push(i);else if(L||!D3.Eq[i])ix.push(2*i,2*i+1)});
+ D3.base.geometry.setIndex(ix);D3.base.material.opacity=L?.35:(foc||qq)?.04:.1;lines3();
+ D3.hi.visible=D3.hiI.length>0;if(foc)D3.hi.material.color.copy(col3(foc)).lerp(new THREE.Color(1,1,1),.25);
+ const th=!L&&(on.intro||on.main);D3.thr=th;D3.t1.visible=D3.t2.visible=th&&!D3.morph;D3.tOp=(foc||qq)?.4:1;
+ D3.rings.forEach(({n,s})=>{s.visible=n.v3;s.material.opacity=n.lit?.9:.15});
+ if(sel)D3.halo.material.color.copy(col3(sel)).lerp(new THREE.Color(1,1,1),.3);
  const C=new Map(),add=(n,p,g=0)=>{if(n&&n.v3&&!(C.has(n.id)&&C.get(n.id)[1]>=p))C.set(n.id,[n,p,g])};
- nodes.forEach(n=>{if(n.type==='part')add(n,600);else if(n.type==='lesson')add(n,n.status==='done'?220:hot(n)?230:60,n.status==='done'||hot(n)?3.5:5.5);else add(n,n.type==='tool'?120:50,n.type==='tool'?4:5.5)});
+ nodes.forEach(n=>{if(n.type==='part')add(n,600);else if(n.type==='lesson')add(n,n===D3.lastDone?480:n.status==='done'?220:hot(n)?230:60,n===D3.lastDone?0:n.status==='done'||hot(n)?7:9);else add(n,n.type==='tool'?120:50,n.type==='tool'?6:3.4)});
  if(qq)[...m].slice(0,60).forEach(id=>add(byId.get(id),420));
  if(L)for(const [id,d] of L)add(byId.get(id),d<=1?650:320,d<=1?0:2.5);
  if(foc)near.forEach(id=>add(byId.get(id),650));
@@ -832,30 +942,36 @@ function labels3(){
   const x=(v.x+1)/2*W,y=(1-v.y)/2*H;if(x<-60||x>W+60||y<-10||y>H+30)continue;
   const dep=c.position.distanceTo(n.p),rp=n.r3*(H/2)/(th*dep);if(rp<g)continue;
   let el=D3.lbl.get(n.id);if(!el){el=document.createElement('div');lb3.appendChild(el);D3.lbl.set(n.id,el)}
-  const cls='l3'+(n===sel?' cur':n.type==='part'?' p':'')+(n.lit?'':' dim'),t=lab3(n);
-  if(el._c!==cls||el._t!==t){el.className=cls;el.textContent=t;el._c=cls;el._t=t;el._w=0;el.style.color=n.type==='part'?partColor(n.id):''}
+  const un=n!==sel&&(n.type==='lesson'?n.status!=='done':n.type==='part'&&!n.pub),cls='l3'+(n===sel?' cur':n.type==='part'?' p':'')+(un?' un':'')+(n.lit?'':' dim'),t=lab3(n);
+  if(el._c!==cls||el._t!==t){el.className=cls;el.textContent=t;el._c=cls;el._t=t;el._w=0;el.style.color=n.type==='part'?(un?`color-mix(in srgb,${partColor(n.id)} 56%,var(--bg))`:partColor(n.id)):''}
   if(!el._w){el.style.display='block';el._w=el.offsetWidth;el._h=el.offsetHeight}
-  const w=el._w,h=el._h,lx=Math.max(2,Math.min(W-w-2,x-w/2)),ly=y-rp-1-h;
+  const w=el._w,h=el._h,lx=Math.max(2,Math.min(W-w-2,x-w/2)),ly=y-rp-2-h;
   if(pri<900&&pl.some(b=>lx<b[2]+2&&lx+w>b[0]-2&&ly<b[3]&&ly+h>b[1]))continue;
   pl.push([lx,ly,lx+w,ly+h,n]);used.add(n.id);
-  el.style.transform=`translate(${Math.round(lx)}px,${Math.round(ly)}px)`;
-  el.style.opacity=n.lit?Math.max(.45,1-Math.max(0,(dep-fn)/(ff-fn))*.9).toFixed(2):'';el.style.display='block'}
+  const tf=`translate(${Math.round(lx)}px,${Math.round(ly)}px)`,op=n.lit?Math.max(.45,1-Math.max(0,(dep-fn)/(ff-fn))*.9).toFixed(2):'';
+  if(el._tf!==tf){el.style.transform=tf;el._tf=tf}if(el._op!==op){el.style.opacity=op;el._op=op}if(el.style.display!=='block')el.style.display='block'}
  for(const [id,el] of D3.lbl)if(!used.has(id)&&el.style.display!=='none')el.style.display='none';
  D3.pl=pl}
-function hint3(){$('hint').textContent=D3.L?'「전체」를 누르면 탑 전체로 돌아가요 · 끌어서 돌려 보세요 · 이름을 눌러도 옮겨 가요':'끌어서 돌리기 · 오른쪽 버튼이나 Shift+끌기로 옮기기 · 휠로 확대 · 점을 누르면 노트가 열려요'}
-const near3=()=>mobile()?900:640;   // 강의를 고르면 그 강의와 둘레가 보이는 거리로 다가가요
-function local3(){style3();hint3();if(!sel)return fit3(nodes.filter(n=>n.v3));if(local>0)fit3(nodes.filter(n=>n.v3),650,.8);else fly(sel.p0.clone(),near3(),700)}
+function hint3(){$('hint').textContent=D3.L?'「전체」를 누르면 은하 전체로 돌아가요 · 끌어서 돌려 보세요 · 이름을 눌러도 옮겨 가요':mobile()?'끌어서 돌리기 · 두 손가락으로 확대 · 행성을 누르면 강의 노트가 열려요':'끌어서 돌리기 · 오른쪽 버튼이나 Shift+끌기로 옮기기 · 휠로 확대 · 행성을 누르면 강의 노트가 열려요'}
+const near3=n=>{const m=mobile()?1.35:1;return(n&&n.type==='lesson'?250:n&&n.type==='concept'?170:n&&n.type==='tool'?260:640)*m};   // 고른 천체에 다가가는 거리
+function goto3(ms){
+ if(sel.type==='part'){const k=lessons.filter(n=>n.part===sel.id&&n.v3);return fit3([sel,...k],ms,.9)}
+ fly(sel.p.clone(),near3(sel),ms,sel)}
+function local3(){style3();hint3();if(!sel)return fit3(nodes.filter(n=>n.v3));if(local>0)fit3(nodes.filter(n=>n.v3),650,.8);else goto3(800)}
 function sel3(first){
  if(!is3d())return;off3();style3();hint3();
- if(sel){if(local>0)return fit3(nodes.filter(n=>n.v3),first?0:650,.8);return fly(sel.p0.clone(),near3(),first?0:700)}
- fit3(nodes.filter(n=>n.v3),first?0:700)}
+ if(sel){if(local>0)return fit3(nodes.filter(n=>n.v3),first?0:650,.8);return goto3(first?0:950)}
+ const all=nodes.filter(n=>n.v3);
+ if(first&&!D3.seen&&!RM.matches){D3.seen=true;fit3(all,0);   // 처음 열 때: 멀리서 은하로 날아 들어와요
+  const d=D3.dist,th=D3.th;D3.dist=d*3.6;D3.th=th-1.5;D3.ph=.3;D3.anim={t0:performance.now(),ms:3200,a:D3.tg.clone(),b:D3.tg.clone(),fn:null,da:D3.dist,db:d,th0:D3.th,th1:th,ph0:.3,ph1:.9};return}
+ D3.seen=true;fit3(all,first?0:800)}
 function dimUI(){document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===dim));$('dims').hidden=D3.ok===false;$('rot').hidden=!is3d()&&dim!=='3d'}
-/* 지도 보기를 열 때: 3D가 되면 3D, 안 되면 평면 지도 */
+/* 지도 보기를 열 때: 3D가 되면 은하, 안 되면 평면 지도 */
 function showMap(){
  dimUI();
  if(dim==='3d'&&D3.ok!==false){
   if(D3.ok){active3(true);sel3(true);return}
-  svgEl.style.display='none';g3.hidden=false;$('hint').textContent='3D 지도를 불러오는 중이에요…';
+  svgEl.style.display='none';g3.hidden=false;$('hint').textContent='은하를 불러오는 중이에요…';
   loadThree().then(ok=>{if(view!=='graph'||dim!=='3d')return;if(!(ok&&init3())){D3.ok=false;$('hint').textContent='';}showMap()});return}
  active3(false);initGraph();applyLocal();paint();if(sel&&!localOn)setTimeout(()=>focusNode(sel),60)}
 }
