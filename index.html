@@ -976,5 +976,18 @@ function showMap(){
  active3(false);initGraph();applyLocal();paint();if(sel&&!localOn)setTimeout(()=>focusNode(sel),60)}
 }
 </script>
+<div id="visits" style="position:fixed;right:10px;bottom:8px;z-index:50;font-size:12px;color:var(--quiet);background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:8px;padding:3px 9px;display:none;pointer-events:none"></div>
+<script>
+(function(){
+  var GC='https://ue59map.goatcounter.com';
+  var s=document.createElement('script'); s.async=true; s.src='//gc.zgo.at/count.js'; s.setAttribute('data-goatcounter',GC+'/count'); document.head.appendChild(s);
+  function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function get(q){return fetch(GC+'/counter/TOTAL.json'+q).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){return j.count_unique||j.count;});}
+  var today=ymd(new Date());
+  Promise.all([get('?start='+today+'&end='+today),get('')]).then(function(v){
+    var el=document.getElementById('visits'); el.textContent='오늘 '+v[0]+'명 · 전체 '+v[1]+'명'; el.style.display='block';
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
